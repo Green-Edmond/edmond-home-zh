@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edmond Zhao</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #2D531A;
+            --white: #ffffff;
+            --black: #000000;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        a { color: inherit; text-decoration: none; }
+
+        /* ====== TOP NAV ====== */
+        .nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: 72px;
+            background: var(--white);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            padding: 0 48px;
+            z-index: 1000;
+        }
+
+        .nav-avatar {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            background: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .nav-avatar img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            margin-left: 56px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--black);
+            letter-spacing: 0.5px;
+            position: relative;
+            padding: 4px 0;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px; left: 0; right: 0;
+            height: 2px;
+            background: var(--green);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            transform: scaleX(1);
+        }
+
+        .nav-links a:hover { opacity: 0.7; }
+        .nav-links a.active { opacity: 1; }
+
+        .nav-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-cta {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--white);
+            background: var(--green);
+            padding: 10px 24px;
+            border-radius: 24px;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+
+        .nav-cta:hover { opacity: 0.85; }
+
+        .nav-lang {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--white);
+            background: var(--black);
+            padding: 8px 20px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+            transition: opacity 0.2s;
+        }
+
+        .nav-lang:hover { opacity: 0.75; }
+
+        /* ====== HERO CAROUSEL ====== */
+        .hero {
+            margin-top: 72px;
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 72px);
+            min-height: 500px;
+            max-height: 860px;
+            overflow: hidden;
+            background: var(--black);
+        }
+
+        .carousel {
+            display: flex;
+            width: 100%; height: 100%;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide {
+            min-width: 100%; height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .slide-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .slide-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .slide:nth-child(1) .slide-bg { background-image: url('pic1.JPG'); }
+        .slide:nth-child(2) .slide-bg { background-image: url('pic2.JPG'); }
+        .slide:nth-child(3) .slide-bg { background-image: url('pic3.JPG'); }
+        .slide:nth-child(4) .slide-bg { background-image: url('pic4.JPG'); }
+
+        .slide-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            padding: 0 48px;
+            max-width: 720px;
+        }
+
+        .slide-content h2 {
+            font-size: 52px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .slide-content p {
+            font-size: 16px;
+            font-weight: 300;
+            opacity: 0.85;
+            line-height: 1.8;
+            margin-bottom: 36px;
+            letter-spacing: 0.5px;
+        }
+
+        .slide-btn {
+            display: inline-block;
+            padding: 14px 40px;
+            border: 1.5px solid var(--white);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+
+        .slide-btn:hover {
+            background: var(--white);
+            color: var(--green);
+        }
+
+        /* Carousel Controls */
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px; height: 48px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .carousel-arrow:hover { background: rgba(255,255,255,0.3); }
+        .carousel-arrow.prev { left: 24px; }
+        .carousel-arrow.next { right: 24px; }
+
+        .carousel-arrow svg {
+            width: 20px; height: 20px;
+            fill: none;
+            stroke: var(--white);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .carousel-dot {
+            width: 10px; height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.35);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .carousel-dot.active {
+            background: var(--white);
+            transform: scale(1.2);
+        }
+
+        /* ====== ABOUT SNIPPETS ====== */
+        .snippets {
+            padding: 100px 48px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .snippets-header {
+            text-align: center;
+            margin-bottom: 72px;
+        }
+
+        .snippets-header h2 {
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--black);
+            margin-bottom: 16px;
+        }
+
+        .snippets-header .line {
+            width: 48px; height: 2px;
+            background: var(--green);
+            margin: 0 auto;
+        }
+
+        .snippets-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .snippet {
+            text-align: center;
+            padding: 48px 32px;
+            border: 1px solid rgba(0,0,0,0.06);
+            transition: all 0.3s;
+        }
+
+        .snippet:hover {
+            border-color: var(--green);
+        }
+
+        .snippet-icon {
+            width: 56px; height: 56px;
+            margin: 0 auto 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .snippet-icon svg {
+            width: 32px; height: 32px;
+            stroke: var(--green);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .snippet h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 14px;
+            letter-spacing: 1px;
+        }
+
+        .snippet p {
+            font-size: 14px;
+            color: var(--black);
+            opacity: 0.55;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .snippet-link {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--green);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: opacity 0.2s;
+        }
+
+        .snippet-link:hover { opacity: 0.7; }
+
+        .snippet-link svg {
+            width: 14px; height: 14px;
+            stroke: var(--green);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ====== BANNER ====== */
+        .banner {
+            background: var(--green);
+            color: var(--white);
+            text-align: center;
+            padding: 80px 48px;
+        }
+
+        .banner h2 {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+        }
+
+        .banner p {
+            font-size: 15px;
+            font-weight: 300;
+            opacity: 0.8;
+            margin-bottom: 36px;
+            letter-spacing: 0.5px;
+        }
+
+        .banner-btn {
+            display: inline-block;
+            padding: 14px 48px;
+            border: 1.5px solid var(--white);
+            color: var(--white);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+        }
+
+        .banner-btn:hover {
+            background: var(--white);
+            color: var(--green);
+        }
+
+        /* ====== FOOTER ====== */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 56px 48px 40px;
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .footer-left h3 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .footer-left p {
+            font-size: 13px;
+            opacity: 0.45;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-contact {
+            font-size: 13px;
+            opacity: 0.6;
+            letter-spacing: 0.5px;
+            margin-top: 6px;
+        }
+
+        .footer-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 20px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 44px; height: 44px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--white);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .social-link svg {
+            width: 18px; height: 18px;
+            fill: var(--white);
+        }
+
+        .footer-copy {
+            font-size: 11px;
+            opacity: 0.3;
+            letter-spacing: 0.5px;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 768px) {
+            .nav { padding: 0 20px; height: 60px; }
+            .nav-links { gap: 24px; margin-left: 28px; }
+            .nav-links a { font-size: 13px; }
+            .nav-cta { display: none; }
+            .hero { margin-top: 60px; height: calc(100vh - 60px); }
+            .slide-content h2 { font-size: 32px; }
+            .slide-content p { font-size: 14px; }
+            .carousel-arrow { width: 36px; height: 36px; }
+            .carousel-arrow.prev { left: 12px; }
+            .carousel-arrow.next { right: 12px; }
+            .snippets { padding: 64px 20px; }
+            .snippets-grid { grid-template-columns: 1fr; gap: 24px; }
+            .banner { padding: 56px 20px; }
+            .banner h2 { font-size: 24px; }
+            .footer { padding: 40px 20px 32px; }
+            .footer-inner { flex-direction: column; gap: 32px; }
+            .footer-right { align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ====== NAV ====== -->
+<nav class="nav">
+    <a href="index.html" class="nav-avatar"><img src="edmond_avatar.JPG" alt="Edmond Zhao"></a>
+    <ul class="nav-links">
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="resume.html">简历</a></li>
+        <li><a href="works.html">Eddie的作品</a></li>
+        <li><a href="life.html">Eddie的生活</a></li>
+    </ul>
+    <div class="nav-right">
+        <a href="index_en.html" class="nav-lang">中文 / EN</a>
+    </div>
+</nav>
+
+<!-- ====== HERO CAROUSEL ====== -->
+<section class="hero">
+    <div class="carousel" id="carousel">
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="slide-content">
+                <h2>你好，我是 Eddie</h2>
+                <p>复旦大学新闻学学士 / AI产品 & 海外业务增长</p>
+                <a href="resume.html" class="slide-btn">了解更多</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="slide-content">
+                <h2>全球业务</h2>
+                <p>MiniMax 海外客户增长 · 喜马拉雅 Agent 工程</p>
+                <a href="resume.html" class="slide-btn">查看简历</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="slide-content">
+                <h2>生活与远方</h2>
+                <p>工作之外的世界同样精彩</p>
+                <a href="life.html" class="slide-btn">看看我的生活</a>
+            </div>
+        </div>
+        <div class="slide">
+            <div class="slide-bg"></div>
+            <div class="slide-content">
+                <h2>Eddie 的世界</h2>
+                <p>探索更多可能</p>
+                <a href="works.html" class="slide-btn">查看作品</a>
+            </div>
+        </div>
+    </div>
+
+    <button class="carousel-arrow prev" onclick="moveSlide(-1)">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="carousel-arrow next" onclick="moveSlide(1)">
+        <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+    </button>
+
+    <div class="carousel-dots" id="dots"></div>
+</section>
+
+<!-- ====== SNIPPETS ====== -->
+<section class="snippets">
+    <div class="snippets-header">
+        <h2>关于我</h2>
+        <div class="line"></div>
+    </div>
+    <div class="snippets-grid">
+        <div class="snippet">
+            <div class="snippet-icon">
+                <svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 0 3 3 6 3s6-3 6-3v-5"/></svg>
+            </div>
+            <h3>教育背景</h3>
+            <p>复旦大学新闻学院 GPA 3.81/4.00 (Top 10%) 多项国家级竞赛获奖</p>
+            <a href="resume.html" class="snippet-link">
+                了解更多 <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+        <div class="snippet">
+            <div class="snippet-icon">
+                <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+            </div>
+            <h3>实习经历</h3>
+            <p>MiniMax 海外业务增长 · 喜马拉雅 Agent 工程 AI 行业深度实践</p>
+            <a href="resume.html" class="snippet-link">
+                了解更多 <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+        <div class="snippet">
+            <div class="snippet-icon">
+                <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <h3>个人技能</h3>
+            <p>AI 工具整合提效 · 商务英语 CET6 600+ · 跨文化沟通协作</p>
+            <a href="resume.html" class="snippet-link">
+                了解更多 <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ====== BANNER ====== -->
+<section class="banner">
+    <h2>联系我</h2>
+    <p>期待与你交流 AI、增长和一切有趣的事</p>
+    <a href="mailto:edmondzhao17@gmail.com" class="banner-btn">发送邮件</a>
+</section>
+
+<!-- ====== FOOTER ====== -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-left">
+            <h3>赵韦奕 Edmond Zhao</h3>
+            <p class="footer-contact">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 6px;"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 4 12 13 2 4"/></svg>edmondzhao17@gmail.com
+            </p>
+            <p class="footer-contact">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 6px;"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>(+86) 152-0218-7229
+            </p>
+        </div>
+        <div class="footer-right">
+            <div class="footer-socials">
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/edmond-zhao1017/" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
+                    <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+                <!-- X (Twitter) -->
+                <a href="https://x.com/greenedmond17" target="_blank" rel="noopener" class="social-link" title="X">
+                    <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+            </div>
+            <span class="footer-copy">&copy; 2025 Edmond Zhao</span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const carousel = document.getElementById('carousel');
+    const slides = carousel.children;
+    const dotsBox = document.getElementById('dots');
+    let current = 0;
+    let timer;
+
+    for (let i = 0; i < slides.length; i++) {
+        const dot = document.createElement('button');
+        dot.className = 'carousel-dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goTo(i);
+        dotsBox.appendChild(dot);
+    }
+
+    function goTo(i) {
+        current = (i + slides.length) % slides.length;
+        carousel.style.transform = 'translateX(-' + current * 100 + '%)';
+        document.querySelectorAll('.carousel-dot').forEach((d, idx) => {
+            d.classList.toggle('active', idx === current);
+        });
+        resetTimer();
+    }
+
+    function moveSlide(dir) { goTo(current + dir); }
+
+    function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => goTo(current + 1), 5000);
+    }
+
+    resetTimer();
+</script>
+
+</body>
+</html>
